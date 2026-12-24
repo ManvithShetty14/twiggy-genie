@@ -1,6 +1,6 @@
 from sqlmodel import Session, create_engine
 
-from apps.api.app.config import settings
+from app.config import settings
 
 url = settings.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
 engine = create_engine(
