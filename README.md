@@ -81,7 +81,7 @@ Cursor, in `.cursor/mcp.json`:
 
 Costs use Gemini 3.5 Flash-Lite's paid prices. The project itself runs on the free tier.
 
-**One failure and its fix:** For "jain food, gluten free", Genie asked which cuisine the user wanted instead of choosing a dish. My prompt didn't say that a diet or allergy is enough to act on. I added that rule, with this request as an example, and ran the evals again. The final run passed 26 of 30 intents with 0 constraint violations. The 4 failures are still open.
+**One failure and its fix:** For "jain food, gluten free", Genie asked which cuisine the user wanted instead of choosing a dish. My prompt didn't say that a diet or allergy is enough to act on. I added that rule, with this request as an example, and ran the evals again. The final run passed 26 of 30 intents with 0 constraint violations. Three of the 4 failures asked for biryani in Delhi or Pune, where the dataset has none. Genie said so and offered another dish, but my script still expected an order. The fourth, "a dessert under 150", hit the step limit.
 
 ## Run it yourself
 

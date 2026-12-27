@@ -51,6 +51,7 @@
   <label>Allergies (hold Cmd or Ctrl to pick several)
     <select name="allergens" multiple size="7"><option>dairy<option>egg<option>gluten<option>peanut<option>shellfish<option>soy<option>tree_nut</select></label>
   <label>Usual budget (₹) <input name="budget" type="number" min="1"></label>
+  <label>Delivery address <input name="address" minlength="5"></label>
   <button type="button" id="signup" class="plain">Sign up</button>
   <p id="loginError" class="error" role="alert"></p>
 </form>
@@ -124,14 +125,16 @@ $("login").onsubmit = (e) => {
   const form = new FormData(e.target);
   enter("/auth/login", { email: form.get("email"), password: form.get("password") });
 };
-$("signup").onclick = () => {
+$("signup").onclick = async () => {
   if (!$("login").reportValidity()) return;
   const form = new FormData($("login"));
-  enter("/auth/signup", {
+  await enter("/auth/signup", {
     email: form.get("email"), password: form.get("password"),
     city: form.get("city"), diet: form.get("diet"),
     allergens: form.getAll("allergens"), budget: Number(form.get("budget")) || null,
   });
+  const address = form.get("address").trim();
+  if (token && address) await api("PATCH", "/me", { address });
 };
 $("logout").onclick = logout;
 $("newChat").onclick = async () => { await api("DELETE", "/chat"); $("log").replaceChildren(); };
