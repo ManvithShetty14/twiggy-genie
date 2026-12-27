@@ -1,7 +1,5 @@
-"""Safety rules, tested without a database or an AI. Run: python -m pytest apps/api/tests"""
 import os
 
-# Dummy settings, so the tests never touch the real database or Gemini
 os.environ["DATABASE_URL"] = "postgresql://test:test@localhost/test"
 os.environ["GEMINI_API_KEY"] = "test"
 os.environ["JWT_SECRET"] = "test-secret-that-is-at-least-32-characters"

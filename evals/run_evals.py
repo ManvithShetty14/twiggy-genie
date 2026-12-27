@@ -1,7 +1,3 @@
-"""Runs the sample intents against Genie, end to end.
-
-python evals/run_evals.py [url] [how many, default 30]
-"""
 import json
 import re
 import sys
@@ -14,8 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "twiggy_genie_v1"
 URL = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:8000"
 COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 30
-MODEL_CALLS_PER_MINUTE = 12  # the free Gemini limit is about 15
-# Paid prices per million tokens, in dollars. Update them if the model changes.
+MODEL_CALLS_PER_MINUTE = 12
 INPUT_PRICE, OUTPUT_PRICE = 0.30, 2.50
 
 DISHES = {d["id"]: d for d in json.loads((DATA / "dishes.json").read_text(encoding="utf-8"))}
