@@ -26,18 +26,20 @@ def create_token(user_id: str) -> str:
     return jwt.encode({"sub": user_id, "exp": expires}, settings.jwt_secret, algorithm="HS256")
 
 
+def read_token(token: str) -> str | None:
+    """The user id inside a valid token, or None."""
+    try:
+        return jwt.decode(token, settings.jwt_secret, algorithms=["HS256"]).get("sub")
+    except jwt.InvalidTokenError:
+        return None
+
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
     session: Session = Depends(get_session),
 ) -> User:
-    error = HTTPException(401, "Missing or invalid token")
-    if credentials is None:
-        raise error
-    try:
-        payload = jwt.decode(credentials.credentials, settings.jwt_secret, algorithms=["HS256"])
-    except jwt.InvalidTokenError:
-        raise error
-    user = session.get(User, payload.get("sub"))
+    user_id = read_token(credentials.credentials) if credentials else None
+    user = session.get(User, user_id) if user_id else None
     if user is None:
-        raise error
+        raise HTTPException(401, "Missing or invalid token")
     return user
