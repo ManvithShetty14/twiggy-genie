@@ -2,11 +2,13 @@ from fastapi import Depends, FastAPI
 from sqlmodel import Session, text
 
 from apps.api.app.db import get_session
-from apps.api.app.routes import auth
+from apps.api.app.routes import auth, cart, catalog
 
 app = FastAPI(title="Twiggy Commerce API")
 
 app.include_router(auth.router)
+app.include_router(catalog.router)
+app.include_router(cart.router)
 
 @app.get("/health")
 def health(session: Session = Depends(get_session)):
