@@ -103,6 +103,21 @@ class OrderOut(BaseModel):
     placed_at: datetime
 
 
+class PastDish(BaseModel):
+    dish_id: str
+    name: str
+    restaurant: str
+    price: int
+    times_ordered: int
+    last_ordered: datetime
+    can_order: bool
+    reason: str | None
+
+
+class PastOrdersOut(BaseModel):
+    dishes: list[PastDish]
+
+
 class JwtVerifier:
     """Checks the bearer token on every MCP request, using the same JWT as the API."""
 
@@ -225,6 +240,14 @@ def cancel_order(order_id: str) -> OrderOut:
     """Cancel an order that is not out for delivery yet."""
     with current_user() as (session, user):
         return OrderOut(**orders.cancel_order(session, user, order_id))
+
+
+@mcp.tool()
+def get_past_orders() -> PastOrdersOut:
+    """The user's most ordered dishes from past orders, most frequent first.
+    Use it when the user asks for their usual, or to order the same again."""
+    with current_user() as (session, user):
+        return PastOrdersOut(dishes=orders.past_orders(session, user))
 
 
 mcp_app = mcp.streamable_http_app(

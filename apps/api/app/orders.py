@@ -143,3 +143,30 @@ def cancel_order(session: Session, user: User, order_id: str) -> dict:
     session.add(order)
     session.commit()
     return track_order(session, user, order_id)
+
+
+def past_orders(session: Session, user: User) -> list[dict]:
+    """The user's 5 most ordered dishes, checked against today's rules."""
+    rows = session.exec(
+        select(OrderItem, Order)
+        .join(Order, Order.id == OrderItem.order_id)
+        .where(Order.user_id == user.id, Order.cancelled_at.is_(None))
+        .order_by(Order.placed_at.desc())
+    ).all()
+    usual: dict[str, dict] = {}
+    for item, order in rows:  # newest first, so the first time we see a dish is its latest order
+        entry = usual.setdefault(item.dish_id, {
+            "dish_id": item.dish_id, "times_ordered": 0, "last_ordered": order.placed_at,
+        })
+        entry["times_ordered"] += 1
+    top = sorted(usual.values(), key=lambda e: -e["times_ordered"])[:5]
+    for entry in top:
+        dish = session.get(Dish, entry["dish_id"])
+        restaurant = session.get(Restaurant, dish.restaurant_id)
+        # The profile or restaurant may have changed since the last order
+        problem = restaurant_problem(user, restaurant) or dish_problem(user, dish)
+        entry.update(
+            name=dish.name, restaurant=restaurant.name, price=dish.price,
+            can_order=problem is None, reason=problem,
+        )
+    return top

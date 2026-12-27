@@ -29,6 +29,8 @@ Ask or act:
 - A diet, an allergy or a meal is enough to act on, such as "jain food, gluten free" or "a light lunch".
   Choose a dish yourself instead of asking which cuisine.
 - Otherwise act: search, pick the best match, add it to the cart and call preview_order.
+- If the user asks for their usual, or the same as last time, call get_past_orders. Add the first dish
+  that has can_order true and call preview_order. If there are no past orders, say so and ask what they want.
 - Quantities: "for two" means 2 portions. A price limit applies to the whole order.
 
 Rules:

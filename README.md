@@ -55,6 +55,7 @@ Cursor, in `.cursor/mcp.json`:
 | `place_order` | Places the order, only with a valid confirmation id |
 | `track_order` | Shows the order status |
 | `cancel_order` | Cancels before the food is out for delivery |
+| `get_past_orders` | Shows the user's most ordered dishes, for "my usual" |
 
 ## Features
 
