@@ -5,3 +5,4 @@ pydantic-settings
 pyjwt
 bcrypt
 mcp>=2.4,<3
+google-genai>=3,<4

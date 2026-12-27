@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; height: 100dvh; display: flex; flex-direction: column; font: 16px/1.5 system-ui, sans-serif; color: #222; background: #faf7f2; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #c2410c; color: #fff; }
+  header h1 { font-size: 18px; margin: 0; flex: 1; }
+  button { font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #c2410c; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  header button, .plain { background: #fff; color: #9a3412; }
+  input, select { font: inherit; padding: 9px 12px; border: 1px solid #ccc; border-radius: 8px; width: 100%; background: #fff; }
+  #login { max-width: 380px; width: 100%; margin: 40px auto; padding: 0 20px; display: grid; gap: 12px; }
+  #app { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 300px; }
+  #chat { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  #log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border: 1px solid #e7e0d6; align-self: flex-start; }
+  .user { align-self: flex-end; background: #ffedd5; }
+  .error { color: #b91c1c; }
+  details { font-size: 13px; color: #555; max-width: 80%; }
+  details pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow-y: auto; background: #f1ece4; padding: 8px; border-radius: 6px; }
+  form.send { display: flex; gap: 8px; padding: 12px 20px; }
+  aside { border-left: 1px solid #e7e0d6; background: #fff; padding: 20px; overflow-y: auto; }
+  aside h2 { font-size: 16px; margin: 0 0 8px; }
+  .line { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0; }
+  @media (max-width: 700px) {
+    #app { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    aside { border-left: 0; border-top: 1px solid #e7e0d6; max-height: 30dvh; padding: 12px 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Twiggy Genie</h1>
+  <button id="newChat" hidden>New chat</button>
+  <button id="logout" hidden>Log out</button>
+</header>
+
+<form id="login">
+  <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+  <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" minlength="8" required>
+  <button>Log in</button>
+  <hr style="width:100%">
+  <strong>New here? Fill these in too</strong>
+  <label>City <select name="city"><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select></label>
+  <label>Diet <select name="diet"><option value="veg">Veg<option value="jain">Jain<option value="eggetarian">Eggetarian<option value="nonveg">Non-veg</select></label>
+  <label>Allergies (hold Cmd or Ctrl to pick several)
+    <select name="allergens" multiple size="7"><option>dairy<option>egg<option>gluten<option>peanut<option>shellfish<option>soy<option>tree_nut</select></label>
+  <label>Usual budget (₹) <input name="budget" type="number" min="1"></label>
+  <button type="button" id="signup" class="plain">Sign up</button>
+  <p id="loginError" class="error" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <section id="chat">
+    <div id="log" aria-live="polite"></div>
+    <form class="send" id="send">
+      <input id="text" placeholder="Something spicy under ₹300…" aria-label="Message" maxlength="1000" autocomplete="off">
+      <button type="button" id="mic" class="plain" hidden>Speak</button>
+      <button id="sendButton">Send</button>
+    </form>
+  </section>
+  <aside><h2>Your cart</h2><div id="cart"></div></aside>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let token = localStorage.getItem("token");
+let speakReply = false;
+
+// textContent never runs HTML, so text from the AI or a restaurant can't inject code
+function add(parent, tag, text, className = "") {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = className;
+  parent.append(el);
+  $("log").scrollTop = $("log").scrollHeight;
+  return el;
+}
+
+async function api(method, path, body) {
+  const res = await fetch(path, {
+    method,
+    headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) },
+    body: body && JSON.stringify(body),
+  });
+  if (res.status === 401 && token) logout();
+  return res;
+}
+
+// ---------- Login ----------
+function showApp() {
+  $("login").hidden = !!token;
+  $("app").hidden = $("newChat").hidden = $("logout").hidden = !token;
+  if (token) refreshCart();
+}
+
+function logout() {
+  token = null;
+  localStorage.removeItem("token");
+  $("log").replaceChildren();
+  showApp();
+}
+
+async function enter(path, body) {
+  const res = await api("POST", path, body);
+  const data = await res.json();
+  if (!res.ok) {
+    $("loginError").textContent = typeof data.detail === "string" ? data.detail : "Please check the form";
+    return;
+  }
+  $("loginError").textContent = "";
+  token = data.token;
+  localStorage.setItem("token", token);
+  showApp();
+}
+
+$("login").onsubmit = (e) => {
+  e.preventDefault();
+  const form = new FormData(e.target);
+  enter("/auth/login", { email: form.get("email"), password: form.get("password") });
+};
+$("signup").onclick = () => {
+  if (!$("login").reportValidity()) return;
+  const form = new FormData($("login"));
+  enter("/auth/signup", {
+    email: form.get("email"), password: form.get("password"),
+    city: form.get("city"), diet: form.get("diet"),
+    allergens: form.getAll("allergens"), budget: Number(form.get("budget")) || null,
+  });
+};
+$("logout").onclick = logout;
+$("newChat").onclick = async () => { await api("DELETE", "/chat"); $("log").replaceChildren(); };
+
+// ---------- Cart ----------
+async function refreshCart() {
+  const res = await api("GET", "/cart");
+  if (!res.ok) return;
+  const cart = await res.json();
+  const box = $("cart");
+  box.replaceChildren();
+  if (!cart.items.length) return add(box, "p", "Empty for now");
+  add(box, "strong", cart.restaurant.name);
+  for (const item of cart.items) {
+    const line = add(box, "div", "", "line");
+    add(line, "span", `${item.quantity} × ${item.name}`);
+    add(line, "span", `₹${item.subtotal}`);
+  }
+  const total = add(box, "div", "", "line");
+  add(total, "strong", "Total");
+  add(total, "strong", `₹${cart.total}`);
+  add(box, "p", `Arrives in about ${cart.eta_minutes} min`);
+}
+
+// ---------- Order tracking ----------
+async function follow(orderId) {
+  const line = add($("log"), "div", "Order placed", "msg");
+  const mine = token;
+  while (token === mine) {
+    const res = await api("GET", `/orders/${orderId}`);
+    if (res.ok) {
+      const { status } = await res.json();
+      line.textContent = `Order status: ${status.replaceAll("_", " ").toLowerCase()}`;
+      if (["DELIVERED", "CANCELLED"].includes(status)) return;
+    }
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+}
+
+// ---------- Chat ----------
+async function send(text) {
+  add($("log"), "div", text, "msg user");
+  $("sendButton").disabled = true;
+  const waiting = add($("log"), "div", "Thinking…", "msg");
+  let bubble = null, trace = null, reply = "";
+  const handle = (event) => {
+    waiting.remove();
+    if (event.type === "text") {
+      bubble ??= add($("log"), "div", "", "msg");
+      bubble.textContent += event.text;
+      reply += event.text;
+      $("log").scrollTop = $("log").scrollHeight;
+    } else if (event.type === "tool_call") {
+      bubble = null;
+      trace = add($("log"), "details", "");
+      add(trace, "summary", `${event.name}…`);
+      add(trace, "pre", `Sent: ${JSON.stringify(event.args)}`);
+    } else if (event.type === "tool_result") {
+      const failed = event.result.error;
+      trace.firstChild.textContent = `${event.name}: ${failed ? "blocked" : "done"}`;
+      add(trace, "pre", `Got: ${JSON.stringify(event.result, null, 1)}`);
+      refreshCart();
+      if (event.name === "place_order" && !failed) follow(event.result.order_id);
+    } else if (event.type === "error") {
+      add($("log"), "div", event.text, "msg error");
+    }
+  };
+  try {
+    const res = await api("POST", "/chat", { message: text });
+    if (!res.ok) throw new Error();
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += value;
+      const events = buffer.split("\n\n");
+      buffer = events.pop();
+      for (const event of events) handle(JSON.parse(event.slice(6)));
+    }
+  } catch {
+    add($("log"), "div", "Something went wrong. Please try again.", "msg error");
+  }
+  waiting.remove();
+  $("sendButton").disabled = false;
+  if (speakReply && reply) speechSynthesis.speak(new SpeechSynthesisUtterance(reply));
+  speakReply = false;
+}
+
+$("send").onsubmit = (e) => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (!text || $("sendButton").disabled) return;
+  $("text").value = "";
+  send(text);
+};
+
+// ---------- Voice (works in Chrome, Edge and Safari) ----------
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Recognition) {
+  $("mic").hidden = false;
+  $("mic").onclick = () => {
+    if ($("sendButton").disabled) return;
+    const listener = new Recognition();
+    listener.lang = "en-IN";
+    listener.onstart = () => { $("mic").textContent = "Listening…"; };
+    listener.onend = () => { $("mic").textContent = "Speak"; };
+    listener.onresult = (e) => { speakReply = true; send(e.results[0][0].transcript); };
+    listener.start();
+  };
+}
+
+showApp();
+</script>
+</body>
+</html>
