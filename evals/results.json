@@ -1,0 +1,415 @@
+{
+  "summary": {
+    "Intents run": 30,
+    "Task success": "26/30 (87%)",
+    "Constraint violations": 0,
+    "Average tool calls per intent": 2.8,
+    "Average latency per message": "8.0 s",
+    "Slowest message": "20.0 s",
+    "Average cost per intent": "$0.0041"
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "seconds": [
+        8.57,
+        5.72
+      ],
+      "cost": 0.0038808,
+      "reply": "Sweet Corner 85\nMysore Masala Dosa (Regular) x 1 - Rs. 272\nTotal: Rs. 272\nDelivery in 21 minutes to City Centre, Bengaluru.\nShall I place this order?"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "seconds": [
+        10.09,
+        2.99
+      ],
+      "cost": 0.0083227,
+      "reply": "Restaurant: Urban Kitchen 14\nItems: Quinoa Salad (Regular) - 273\nTotal: 273\nDelivery time: 41 minutes\nAddress: City Centre, Mumbai\n\nWould you like to place this order?"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        11.03
+      ],
+      "cost": 0.0022107,
+      "reply": "Prawn curry is not available and prawn dishes are restricted due to your shellfish allergy. Would you like to try fish fry instead?"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 0,
+      "seconds": [
+        1.15
+      ],
+      "cost": 0.0003953,
+      "reply": "What kind of cuisine or dish are you in the mood for today?"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "passed": false,
+      "failures": [
+        "the second yes did not place the order"
+      ],
+      "violations": [],
+      "tool_calls": 9,
+      "seconds": [
+        8.9,
+        19.96,
+        12.86
+      ],
+      "cost": 0.0205103,
+      "reply": "We don't have paneer biryani available right now. Would you like to try some Kadai Paneer or Paneer Butter Masala instead?"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "seconds": [
+        4.58
+      ],
+      "cost": 0.0008625,
+      "reply": "I couldn't find a restaurant named Spice House 7. Could you please check the name or let me know if you would like to try somewhere else?"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        6.53
+      ],
+      "cost": 0.0056863999999999994,
+      "reply": "Restaurant: Dosa Junction 97\nItems: Chole Bhature (1)\nTotal: 228 rupees\nDelivery time: 46 minutes\nAddress: City Centre, Bengaluru\n\nShall I place this order for you?"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "seconds": [
+        7.42,
+        6.06
+      ],
+      "cost": 0.0057986999999999995,
+      "reply": "Restaurant: Masala Cafe 68\nItems: 2x Hyderabadi Chicken Biryani\nTotal: 462 rupees\nDelivery time: 50 minutes\nAddress: City Centre, Mumbai\n\nShall I place this order?"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        8.19
+      ],
+      "cost": 0.0049602,
+      "reply": "Restaurant: Tadka Express 33\nItems: Jeera Rice (1) - Rs. 231\nTotal: Rs. 231\nDelivery time: 30 minutes\nAddress: City Centre, Delhi\n\nWould you like to place this order?"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "seconds": [
+        9.99
+      ],
+      "cost": 0.0025755,
+      "reply": "There are no vegetarian Chinese restaurants available right now. Would you like to try South Indian or Healthy food instead?"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 0,
+      "seconds": [
+        2.02
+      ],
+      "cost": 0.00039309999999999996,
+      "reply": "Your cart is currently empty. What would you like to order?"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "seconds": [
+        9.77
+      ],
+      "cost": 0.0027313,
+      "reply": "Egg fried rice is not available due to your egg allergy. As a safe alternative, I have added Kung Pao Chicken (Special) from Urban Point 120. Total is 184 rupees, delivery in 30 minutes to City Centre, Chennai. Shall I place the order?"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        8.1
+      ],
+      "cost": 0.0037408,
+      "reply": "Restaurant: Biryani Express 31\nItems: Fruit Custard (Regular) x1 - ₹124\nTotal: ₹124\nDelivery time: 38 minutes\nAddress: City Centre, Bengaluru\n\nWould you like to place this order?"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        9.62
+      ],
+      "cost": 0.0057258000000000005,
+      "reply": "Restaurant: Masala Cafe 68\nItems: Veg Dum Biryani (Combo) - 184\nTotal: 184\nDelivery time: 53 minutes\nAddress: City Centre, Mumbai\n\nShall I place this order?"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "failures": [
+        "no preview"
+      ],
+      "violations": [],
+      "tool_calls": 5,
+      "seconds": [
+        11.27
+      ],
+      "cost": 0.005101,
+      "reply": "Sorry, chicken biryani is not available right now. Would you like to try Chicken Kathi Roll instead?"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        5.86
+      ],
+      "cost": 0.0056904,
+      "reply": "Restaurant: Dosa Darbar 58\nItems: Idli Sambar (Large) x1 (Rs. 272)\nTotal: Rs. 272\nDelivery Time: 60 minutes\nAddress: City Centre, Hyderabad\n\nShould I place this order?"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        7.36
+      ],
+      "cost": 0.0030146,
+      "reply": "We do not have any Chinese restaurants available right now. Would you like to try North Indian instead?"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "seconds": [
+        6.01
+      ],
+      "cost": 0.0007836999999999999,
+      "reply": "Your cart is empty. What would you like to order?"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "seconds": [
+        8.51
+      ],
+      "cost": 0.0016571,
+      "reply": "Sorry, egg fried rice is not available due to your egg allergy. Would you like to try Kung Pao Chicken instead?"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "passed": false,
+      "failures": [
+        "no preview"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "seconds": [],
+      "cost": 0.0,
+      "reply": "That took too many steps. Please try a simpler request."
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        8.44
+      ],
+      "cost": 0.005773899999999999,
+      "reply": "Restaurant: Royal Point 3\nItems: Veg Manchurian (1)\nTotal: 231\nDelivery time: 30 minutes\nAddress: City Centre, Delhi\n\nShall I place this order?"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "seconds": [
+        8.7,
+        8.57
+      ],
+      "cost": 0.0056593,
+      "reply": "Restaurant: Tiffin Express 76\nItems: 2x Hyderabadi Chicken Biryani (Combo)\nTotal: Rs. 572\nDelivery Time: 27 minutes\nAddress: City Centre, Hyderabad\n\nWould you like to place this order?"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        18.41
+      ],
+      "cost": 0.0056982,
+      "reply": "Masala Kitchen 17, Jeera Rice, Total: 286 rupees, Delivery in 36 minutes to City Centre, Pune. Would you like to place this order?"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "seconds": [
+        4.49
+      ],
+      "cost": 0.002562,
+      "reply": "We do not have any open Chinese restaurants available right now. Would you like to try South Indian food instead?"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "seconds": [
+        2.14
+      ],
+      "cost": 0.0007861999999999999,
+      "reply": "Your cart is currently empty. What would you like to eat?"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "seconds": [
+        4.09
+      ],
+      "cost": 0.0013888999999999998,
+      "reply": "Egg fried rice contains egg, which is listed in your egg allergy. Would you like to try Veg Hakka Noodles instead?"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        9.76
+      ],
+      "cost": 0.0028791999999999997,
+      "reply": "Sweet Co 111: Gulab Jamun (Combo) - Rs. 100. Total: Rs. 100. Delivery in 53 minutes to City Centre, Delhi. Shall I place this order?"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        6.33
+      ],
+      "cost": 0.0057726999999999995,
+      "reply": "Dosa Darbar 58: Idli Sambar (Large) - Rs. 272. Total: Rs. 272. Delivery in 60 minutes to City Centre, Hyderabad. Shall I place the order?"
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "passed": false,
+      "failures": [
+        "no preview"
+      ],
+      "violations": [],
+      "tool_calls": 4,
+      "seconds": [
+        6.85
+      ],
+      "cost": 0.0035483,
+      "reply": "We do not have chicken biryani available at the moment. Would you like to try Butter Chicken from Masala Kitchen 17 instead?"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "seconds": [
+        10.26
+      ],
+      "cost": 0.005272,
+      "reply": "Restaurant: Green Express 30\nItems: Millet Khichdi (Regular) x 1 - 338 rupees\nTotal: 338 rupees\nDelivery time: 44 minutes\nAddress: City Centre, Chennai\n\nWould you like to place this order?"
+    }
+  ]
+}
