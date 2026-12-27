@@ -3,8 +3,8 @@ from pathlib import Path
 
 from sqlmodel import Session, func, select
 
-from app.db import engine
-from app.models import Dish, Restaurant
+from apps.api.app.db import engine
+from apps.api.app.models import Dish, Restaurant
 
 DATA = Path(__file__).resolve().parents[3] / "data" / "twiggy_genie_v1"
 
